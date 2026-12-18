@@ -7,6 +7,6 @@
 # ~/.zshrc, delete the two nvm lines there, then run `mise install`.
 
 [tools]
-node = "22"
+node = "26"
 go = "latest"
 python = "latest"
