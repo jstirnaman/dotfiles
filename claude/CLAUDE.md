@@ -77,6 +77,37 @@ The detailed, context-specific standards load on demand as skills. Apply the rel
 - **rust-standards** — any Rust work. Style, type design, Cargo lints, optimization.
 - **shell-scripting-standards** — writing or editing shell/bash scripts. `set -euo pipefail`, shellcheck, shfmt.
 - **github-actions-standards** — editing GitHub Actions workflows. SHA pinning, zizmor, Dependabot.
+
+## Skill routing
+
+Match the task to a skill before starting.
+
+| When the task is | Use |
+| --- | --- |
+| Starting any Docs task | `docs-workflow` |
+| Writing or editing docs prose | `docs-skills:gdd-style`, `docs-skills:write-docs` |
+| Docs that mention InfluxDB 3 Cloud or Cloud Dedicated | `influxdb3-cloud` |
+| Testing a docs page locally | `docs-content-test` |
+| Finding doc gaps against source or OpenAPI | `docs-audit`, `openapi-specs` |
+| Extracting CLI, config, env, or API metadata from source | `derive` |
+| Enterprise (EDR) release docs or drift | `edr-docs-review` |
+| Finding issues a PR or release resolves | `related-issue-review` |
+| Triaging DAR or docs-v2 issues | `triage` |
+| Planning or handing off docs work across repos | `manage-docs-work`, `exec-plans` |
+| Needing a live InfluxDB 3 instance or token | `influxdb-testbench`, `influxdb-docker-testing` |
+| InfluxDB v1 or Enterprise v1 behavior | `enterprise-v1-testing` |
+| Code or admin tasks against InfluxDB | `claude-influxdb3:influxdb3` |
+| Announcing a published release | `announce-release` |
+| Committing, pushing, or writing a PR body | `git-workflow`, `jstirnaman-skills:pr-body` |
+| A bug or failing test | `superpowers:systematic-debugging` |
+| Before saying work is done | `superpowers:verification-before-completion` |
+| Reviewing a diff or branch | `code-review` (or `review-pr` to review and fix) |
+| Stress-testing a plan | `grilling` |
+
+## Delegating to subagents
+
+- Check an agent type's tool list before delegating. `feature-dev:*` agents have no Bash. Write the diff to a file and pass the path.
+
 # graphify
 - **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
